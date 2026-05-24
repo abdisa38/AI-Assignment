@@ -4,9 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prediction Result</title>
-  ...existing code...
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f4f8; display: flex; justify-content: center; padding: 40px 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 32px; width: 100%; max-width: 520px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    h1 { font-size: 1.4rem; color: #1a202c; margin-bottom: 24px; text-align: center; }
+    .score-box { text-align: center; padding: 24px; border-radius: 10px; margin-bottom: 24px; }
+    .score-box.A { background: #c6f6d5; }
+    .score-box.B { background: #bee3f8; }
+    .score-box.C { background: #fefcbf; }
+    .score-box.D { background: #fed7aa; }
+    .score-box.F { background: #fed7d7; }
+    .score-num { font-size: 3rem; font-weight: bold; color: #1a202c; }
+    .grade-label { font-size: 1.2rem; color: #4a5568; margin-top: 4px; }
+    h2 { font-size: 1rem; color: #2d3748; margin-bottom: 12px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    li { background: #f7fafc; border-left: 4px solid #4299e1; padding: 10px 14px; border-radius: 6px; font-size: 0.95rem; color: #2d3748; }
+    a { display: block; margin-top: 24px; text-align: center; color: #4299e1; text-decoration: none; font-size: 0.95rem; }
+    a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
-  ...existing code...
+  <div class="card">
+    <h1>🎓 Prediction Result</h1>
+    <div class="score-box {{ grade }}">
+      <div class="score-num">{{ score }}</div>
+      <div class="grade-label">Grade: <strong>{{ grade }}</strong></div>
+    </div>
+    <h2>📋 Recommendations</h2>
+    <ul>
+      {% for tip in tips %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+    <a href="/">← Predict Another Student</a>
+  </div>
 </body>
 </html>
